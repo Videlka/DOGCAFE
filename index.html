@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doggy Cafe — Handmade Doll Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=DM+Serif+Display:ital@0;1&family=Pacifico&family=Patrick+Hand&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="page-body">
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Studio announcement">
+    <p class="announcement-text" id="announcementText">made with sugar coffee &amp; lots of love</p>
+  </div>
+
+  <!-- Main Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand-logo" id="brandLogoLink" aria-label="Doggy Cafe Home">Doggy Cafe</a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#hero" class="nav-link" data-nav="story">Our story</a>
+        <a href="#dog-gallery" class="nav-link" data-nav="shop">Shop</a>
+        <a href="#sweet-mail" class="nav-link" data-nav="mail">Sweet mail</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-pill-btn" id="headerBagBtn" aria-label="Open shopping bag">
+          <img src="./assets/icons/bag-nav.svg" alt="" class="icon-17" width="17" height="17" />
+          <span id="headerBagLabel">Bag (0)</span>
+        </button>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          aria-label="Toggle menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <a href="#hero" class="mobile-nav-link" data-nav="story">Our story</a>
+      <a href="#dog-gallery" class="mobile-nav-link" data-nav="shop">Shop</a>
+      <a href="#sweet-mail" class="mobile-nav-link" data-nav="mail">Sweet mail</a>
+    </div>
+
+    <div class="header-bottom-strip" id="headerBottomStrip" aria-hidden="true"></div>
+  </header>
+
+  <!-- Horizontal Lace Trim -->
+  <div class="lace-top-wrap" id="laceTopWrap" aria-hidden="true">
+    <div class="lace-top-pattern"></div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: STOREFRONT LANDING PAGE
+       ========================================================= -->
+  <main id="storefrontView" class="storefront-shell">
+    <div class="center-stage-wrap">
+      <div class="lace-side lace-side--left" aria-hidden="true"></div>
+      <div class="lace-side lace-side--right" aria-hidden="true"></div>
+
+      <div class="center-column">
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+          <div class="hero-star-dangle" aria-hidden="true">
+            <div class="hero-star-line"></div>
+            <div class="hero-star-badge">
+              <img src="./assets/icons/hero-star.svg" alt="" class="hero-star-svg" width="28" height="28" />
+            </div>
+          </div>
+
+          <h1 class="hero-title">Little friend to help with your choice</h1>
+
+          <div class="hero-visual-stage">
+            <div class="hero-decor-circle-left" aria-hidden="true"></div>
+
+            <div class="hero-arch-frame">
+              <img
+                src="./assets/images/hero-doll.png"
+                alt="Baked Flurry handmade doll making a heart gesture"
+                class="hero-doll-img"
+              />
+            </div>
+
+            <div class="hero-limited-badge">
+              <span>limited batch</span>
+            </div>
+
+            <div class="hero-decor-circle-right" aria-hidden="true"></div>
+          </div>
+
+          <p class="hero-subtitle">
+            Loving companions for tea parties, coffee breaks, and all the gentle adventures in between.
+          </p>
+
+          <div class="hero-cta-wrap">
+            <a href="#dog-gallery" class="cta-pill-btn">
+              <span>Visit the cafe counter</span>
+              <img src="./assets/icons/cta-arrow.svg" alt="" class="icon-17" width="17" height="17" />
+            </a>
+          </div>
+        </section>
+
+        <!-- Solid Berry Divider Band -->
+        <div class="section-berry-divider" aria-hidden="true"></div>
+
+        <!-- Dog Gallery Section -->
+        <section class="gallery-section" id="dog-gallery">
+          <div class="menu-pill">
+            <span>today’s menu</span>
+          </div>
+
+          <h2 class="gallery-title">Dog Gallery</h2>
+
+          <div class="bow-divider" aria-hidden="true">
+            <span class="bow-line"></span>
+            <img src="./assets/icons/bow-gallery.svg" alt="" class="bow-svg" width="48" height="24" />
+            <span class="bow-line"></span>
+          </div>
+
+          <div class="gallery-carousel-area">
+            <div class="gallery-card-frame">
+              <div
+                class="gallery-arch-card"
+                id="galleryTouchStage"
+                tabindex="0"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Baked Flurry doll, all angles"
+              >
+                <div class="gallery-spotlight" aria-hidden="true"></div>
+                <div class="gallery-floor-shadow" aria-hidden="true"></div>
+
+                <img
+                  src="./assets/icons/star-gallery-left.svg"
+                  alt=""
+                  class="gallery-star gallery-star--left"
+                  width="42"
+                  height="42"
+                  aria-hidden="true"
+                />
+                <img
+                  src="./assets/icons/star-gallery-right.svg"
+                  alt=""
+                  class="gallery-star gallery-star--right"
+                  width="34"
+                  height="34"
+                  aria-hidden="true"
+                />
+
+                <div class="gallery-photo-stage" id="galleryPhotoStage">
+                  <img
+                    id="galleryMainImg"
+                    src="./assets/images/gallery-1.png"
+                    alt="Baked Flurry doll — front view"
+                    class="gallery-doll-img"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  class="gallery-arrow-btn gallery-arrow-btn--prev"
+                  id="galleryPrevBtn"
+                  aria-label="Show previous doll view"
+                >
+                  <img src="./assets/icons/arrow-left.svg" alt="" class="arrow-flip icon-21" width="21" height="21" />
+                </button>
+
+                <button
+                  type="button"
+                  class="gallery-arrow-btn gallery-arrow-btn--next"
+                  id="galleryNextBtn"
+                  aria-label="Show next doll view"
+                >
+                  <img src="./assets/icons/arrow-right.svg" alt="" class="icon-21" width="21" height="21" />
+                </button>
+              </div>
+
+              <div class="all-angles-badge">
+                <span>all angles</span>
+              </div>
+            </div>
+
+            <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Choose a doll view">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="gallery-caption-row">
+              <span class="caption-hairline" aria-hidden="true"></span>
+              <p class="gallery-caption-text" id="galleryCaptionText">swipe or tap to twirl · 8/8</p>
+              <span class="caption-hairline" aria-hidden="true"></span>
+            </div>
+
+            <div class="spin-btn-wrap">
+              <button type="button" class="spin-pill-btn" id="spinDogBtn">
+                Spin the dog
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Buy Now and Here Section -->
+        <section class="buy-section" id="shop">
+          <div class="buy-scallop-top" aria-hidden="true"></div>
+
+          <div class="buy-grid">
+            <div class="buy-photo-col">
+              <div class="buy-arch-card">
+                <img
+                  src="./assets/images/buy-now-doll.png"
+                  alt="A gathering of handmade soft toys with Coffee Doggie card"
+                  class="buy-doll-img"
+                />
+              </div>
+              <img src="./assets/icons/decor-dot.svg" alt="" class="buy-decor-dot" width="22" height="22" aria-hidden="true" />
+              <img src="./assets/icons/decor-squiggle.svg" alt="" class="buy-decor-squiggle" width="95" height="36" aria-hidden="true" />
+            </div>
+
+            <div class="buy-info-col">
+              <h2 class="buy-title">Buy now and here</h2>
+              <p class="buy-copy">
+                Boy with fluffy ears to brighten you day, be you company for coffee and help you smile even after hard day of work
+              </p>
+
+              <button type="button" class="add-bag-btn" id="addToBagBtn">
+                <img src="./assets/icons/bag-button.svg" alt="" class="icon-bag-btn" width="22" height="23" />
+                <span>Add to the bag</span>
+              </button>
+
+              <div class="feature-pills-grid">
+                <div class="feature-pill">
+                  <img src="./assets/icons/check-pill.svg" alt="" class="icon-14" width="14" height="14" />
+                  <span>Changing face</span>
+                </div>
+                <div class="feature-pill">
+                  <img src="./assets/icons/check-pill.svg" alt="" class="icon-14" width="14" height="14" />
+                  <span>A lot of hands</span>
+                </div>
+                <div class="feature-pill">
+                  <img src="./assets/icons/check-pill.svg" alt="" class="icon-14" width="14" height="14" />
+                  <span>Card with character</span>
+                </div>
+                <div class="feature-pill">
+                  <img src="./assets/icons/check-pill.svg" alt="" class="icon-14" width="14" height="14" />
+                  <span>Cute clothes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="buy-scallop-bottom" aria-hidden="true"></div>
+        </section>
+
+        <!-- Sweet Mail / Newsletter Section -->
+        <section class="newsletter-section" id="sweet-mail">
+          <img src="./assets/icons/bow-newsletter.svg" alt="" class="newsletter-bow" width="80" height="39" aria-hidden="true" />
+          <p class="newsletter-kicker">mail from the dog café</p>
+          <h2 class="newsletter-title">Sweet stories &amp; tiny surprises</h2>
+          <p class="newsletter-copy">
+            Join our pen pal list for new doll drops, studio notes, and birthday treats.
+          </p>
+
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="newsletterEmail"
+              class="newsletter-input"
+              placeholder="your sweetest email"
+              required
+            />
+            <button type="submit" class="newsletter-submit-btn">Join the club</button>
+          </form>
+          <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Storefront Footer -->
+        <footer class="site-footer">
+          <div class="footer-scallop-top" aria-hidden="true"></div>
+          <div class="footer-inner">
+            <div class="footer-grid">
+              <div class="footer-brand-col">
+                <p class="footer-brand">Doggy Cafe</p>
+                <p class="footer-tagline">Tiny friends for very big imaginations.</p>
+              </div>
+              <div class="footer-links-col">
+                <p class="footer-col-heading">The doggy cafe</p>
+                <a href="#shop" class="footer-link" data-nav="shop">Shop all</a>
+                <a href="#hero" class="footer-link" data-nav="story">Our story</a>
+              </div>
+              <div class="footer-links-col">
+                <p class="footer-col-heading">Customer care</p>
+                <a href="#bag" class="footer-link" id="footerDeliveryLink">Delivery &amp; returns</a>
+                <a href="#sweet-mail" class="footer-link" data-nav="mail">Say hello</a>
+              </div>
+            </div>
+            <p class="footer-copyright">© 2026 DoGGy Day Studio · made with care</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: STORE FLOW (01 Shopping Bag / 02 Checkout / 03 Confirmed)
+       ========================================================= -->
+  <section id="storeFlowView" class="store-flow-shell" hidden aria-live="polite">
+    <div class="store-card">
+      <div class="store-lace-trim" aria-hidden="true">
+        <div class="lace-top-pattern"></div>
+      </div>
+
+      <!-- 01 · Shopping Bag -->
+      <div id="bagStepPanel" class="purchase-details" hidden>
+        <nav class="purchase-progress" aria-label="Checkout progress">
+          <span class="progress-step is-active">01 &nbsp;Shopping bag</span>
+          <span class="progress-dash" aria-hidden="true">—</span>
+          <button type="button" class="progress-step progress-step-btn" data-goto="checkout">02 &nbsp;Checkout</button>
+          <span class="progress-dash" aria-hidden="true">—</span>
+          <span class="progress-step">03 &nbsp;A little happiness</span>
+        </nav>
+
+        <div class="bag-heading">
+          <h1 class="store-h1">Your bag of little joys</h1>
+          <p class="store-lead" id="bagSubtitle">One handmade friend, ready for their next adventure.</p>
+        </div>
+
+        <div id="bagEmptyState" class="bag-empty-card" hidden>
+          <p class="bag-empty-title">Your bag is waiting for a tiny friend.</p>
+          <p class="bag-empty-copy">Visit the cafe counter to adopt Baked Flurry Doggy and bring a little warmth home.</p>
+          <button type="button" class="checkout-primary-btn" id="emptyBackToShopBtn">← &nbsp;Keep exploring cafe</button>
+        </div>
+
+        <div id="bagContentGrid" class="bag-grid">
+          <div class="bag-items-col">
+            <div class="bag-item-row">
+              <img
+                src="./assets/images/product-bag-thumb.png"
+                alt="Baked Flurry Doggy plush doll"
+                class="bag-item-photo"
+              />
+              <div class="bag-item-details">
+                <h2 class="bag-item-title">Baked Flurry Doggy</h2>
+                <p class="bag-item-meta">Soft corduroy friend · Cafe Brown</p>
+                <p class="bag-item-stock">Made by hand · Ready to ship</p>
+                <div class="qty-remove-row">
+                  <div class="qty-control" role="group" aria-label="Quantity">
+                    <button type="button" class="qty-btn" id="qtyMinusBtn" aria-label="Decrease quantity">−</button>
+                    <span class="qty-value" id="bagQtyValue">1</span>
+                    <button type="button" class="qty-btn" id="qtyPlusBtn" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="remove-item-btn" id="removeItemBtn">Remove</button>
+                </div>
+              </div>
+              <p class="bag-item-price" id="bagItemSubtotal">$30.00</p>
+            </div>
+
+            <div class="warm-divider"></div>
+
+            <div class="gift-wrap-box">
+              <span class="gift-check" aria-hidden="true">✓</span>
+              <div class="gift-copy-col">
+                <h3 class="gift-title">A present, from the heart</h3>
+                <p class="gift-desc">Complimentary gift wrap with every little friend.</p>
+                <button type="button" class="gift-note-toggle" id="giftNoteToggleBtn">Add a gift note +</button>
+                <div class="gift-note-editor" id="giftNoteEditor" hidden>
+                  <label for="giftNoteInput" class="sr-only">Gift note message</label>
+                  <textarea
+                    id="giftNoteInput"
+                    class="store-input gift-textarea"
+                    rows="2"
+                    placeholder="Write a warm note for your handwritten card..."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="back-link-btn" id="keepExploringBtn">← &nbsp;Keep exploring cafe</button>
+          </div>
+
+          <aside class="order-summary-card" aria-label="Order summary">
+            <h2 class="summary-title">A little summary</h2>
+
+            <div class="summary-line">
+              <span id="summaryFriendCount">Subtotal · 1 friend</span>
+              <span id="summarySubtotal">$30.00</span>
+            </div>
+            <div class="summary-line">
+              <span>Estimated shipping</span>
+              <span id="summaryShipping">$6.00</span>
+            </div>
+            <div class="summary-line">
+              <span>Gift wrapping</span>
+              <span>On us</span>
+            </div>
+            <div class="summary-line is-discount" id="bagDiscountRow" hidden>
+              <span>Treat code (<span id="bagDiscountCodeLabel"></span>)</span>
+              <span id="bagDiscountAmount">−$0.00</span>
+            </div>
+
+            <div class="warm-divider"></div>
+
+            <div class="summary-total-row">
+              <span class="summary-total-label">Total</span>
+              <span class="summary-total-value" id="summaryTotal">$36.00</span>
+            </div>
+            <p class="summary-tax-note">USD · Taxes included</p>
+
+            <button type="button" class="checkout-primary-btn" id="goToCheckoutBtn">
+              Continue to checkout &nbsp;→
+            </button>
+            <p class="summary-secure-note">Secure checkout · Made with care</p>
+
+            <div class="warm-divider"></div>
+
+            <p class="promo-label">Have a little treat code?</p>
+            <form class="promo-form" id="bagPromoForm">
+              <label for="bagPromoInput" class="sr-only">Promo code</label>
+              <input type="text" id="bagPromoInput" class="store-input promo-input" placeholder="Enter code (try SWEET10)" />
+              <button type="submit" class="promo-apply-btn">Apply</button>
+            </form>
+            <p class="promo-feedback" id="bagPromoFeedback"></p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 02 · Checkout -->
+      <div id="checkoutStepPanel" class="purchase-details" hidden>
+        <nav class="purchase-progress" aria-label="Checkout progress">
+          <button type="button" class="progress-step progress-step-btn" data-goto="bag">✓ &nbsp;Shopping bag</button>
+          <span class="progress-dash" aria-hidden="true">—</span>
+          <span class="progress-step is-active">02 &nbsp;Checkout</span>
+          <span class="progress-dash" aria-hidden="true">—</span>
+          <span class="progress-step">03 &nbsp;A little happiness</span>
+        </nav>
+
+        <div class="bag-heading">
+          <p class="checkout-kicker">one step closer to a forever friend</p>
+          <h1 class="store-h1">Make it yours</h1>
+          <p class="store-lead">A few little details, and we’ll take care of the rest.</p>
+        </div>
+
+        <div class="checkout-grid">
+          <form class="checkout-form-col" id="checkoutForm" novalidate>
+            <div class="express-checkout-box">
+              <p class="express-title">The quick &amp; lovely way</p>
+              <div class="express-btns">
+                <button type="button" class="express-btn express-btn--dark" id="applePayBtn">Apple Pay</button>
+                <button type="button" class="express-btn express-btn--cream" id="paypalBtn">PayPal</button>
+              </div>
+              <p class="express-note">Or continue with your details below</p>
+            </div>
+
+            <div class="checkout-section">
+              <h2 class="checkout-h2">1. Your details</h2>
+              <div class="checkout-contact-meta">
+                <span>Where should we send your happy mail?</span>
+                <span class="checkout-login-hint">Already a friend? Log in</span>
+              </div>
+              <div class="field-group">
+                <label for="chkEmail" class="field-label">Email address</label>
+                <input type="email" id="chkEmail" class="store-input" value="olivia.parker@example.com" required />
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chkMarketing" />
+                <span>Send me studio notes and new doll drops (optional)</span>
+              </label>
+            </div>
+
+            <div class="warm-divider"></div>
+
+            <div class="checkout-section">
+              <h2 class="checkout-h2">2. A place to call home</h2>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="chkFirstName" class="field-label">First name</label>
+                  <input type="text" id="chkFirstName" class="store-input" value="Olivia" required />
+                </div>
+                <div class="field-group">
+                  <label for="chkLastName" class="field-label">Last name</label>
+                  <input type="text" id="chkLastName" class="store-input" value="Parker" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="chkCountry" class="field-label">Country / region</label>
+                <select id="chkCountry" class="store-input">
+                  <option value="United Kingdom" selected>United Kingdom</option>
+                  <option value="United States">United States</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Japan">Japan</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="chkStreet" class="field-label">Street address</label>
+                <input type="text" id="chkStreet" class="store-input" value="24 Rose Lane" required />
+              </div>
+
+              <div class="field-group">
+                <label for="chkApt" class="field-label">Apartment, suite, etc. (optional)</label>
+                <input type="text" id="chkApt" class="store-input" value="Apartment 2" />
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="chkCity" class="field-label">City</label>
+                  <input type="text" id="chkCity" class="store-input" value="Bristol" required />
+                </div>
+                <div class="field-group">
+                  <label for="chkPostcode" class="field-label">Postcode</label>
+                  <input type="text" id="chkPostcode" class="store-input" value="BS1 4QA" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="chkPhone" class="field-label">Phone number</label>
+                <input type="tel" id="chkPhone" class="store-input" value="+44 7700 900123" />
+              </div>
+              <p class="field-hint">Only for delivery updates. No unexpected calls.</p>
+            </div>
+
+            <div class="warm-divider"></div>
+
+            <div class="checkout-section">
+              <h2 class="checkout-h2">3. Their little journey</h2>
+              <label class="shipping-option is-selected" id="shipStandardCard">
+                <input type="radio" name="shippingMethod" value="standard" checked />
+                <span class="shipping-radio-dot" aria-hidden="true"></span>
+                <span class="shipping-details">
+                  <span class="shipping-name">Standard delivery</span>
+                  <span class="shipping-desc">3–5 business days · Tracked with care</span>
+                </span>
+                <span class="shipping-price">$6.00</span>
+              </label>
+
+              <label class="shipping-option" id="shipExpressCard">
+                <input type="radio" name="shippingMethod" value="express" />
+                <span class="shipping-radio-dot" aria-hidden="true"></span>
+                <span class="shipping-details">
+                  <span class="shipping-name">Express delivery</span>
+                  <span class="shipping-desc">1–2 business days · A speedier hello</span>
+                </span>
+                <span class="shipping-price">$14.00</span>
+              </label>
+            </div>
+
+            <div class="warm-divider"></div>
+
+            <div class="checkout-section">
+              <h2 class="checkout-h2">4. Safe &amp; sound payment</h2>
+              <p class="payment-subtitle">Your payment is encrypted and secure.</p>
+
+              <div class="payment-card-box">
+                <div class="payment-card-head">
+                  <span>◉ &nbsp;Credit or debit card</span>
+                  <span>VISA · Mastercard</span>
+                </div>
+                <div class="field-group">
+                  <label for="chkCardNumber" class="field-label">Card number</label>
+                  <input type="text" id="chkCardNumber" class="store-input" value="••••  ••••  ••••  4242" />
+                </div>
+                <div class="field-row-2">
+                  <div class="field-group">
+                    <label for="chkExpiry" class="field-label">Expiry date</label>
+                    <input type="text" id="chkExpiry" class="store-input" value="08 / 29" />
+                  </div>
+                  <div class="field-group">
+                    <label for="chkCvc" class="field-label">Security code</label>
+                    <input type="text" id="chkCvc" class="store-input" value="•••" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="chkCardName" class="field-label">Name on card</label>
+                  <input type="text" id="chkCardName" class="store-input" value="Olivia Parker" />
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="chkBillingSame" checked />
+                <span>Billing address is the same as delivery address</span>
+              </label>
+            </div>
+
+            <button type="submit" class="checkout-primary-btn checkout-pay-btn" id="placeOrderBtn">
+              Pay $36.00 &amp; place order &nbsp;→
+            </button>
+            <p class="terms-note">By placing your order, you agree to our Terms &amp; Privacy Policy.</p>
+            <button type="button" class="back-link-btn" id="backToBagBtn">← &nbsp;Back to shopping bag</button>
+          </form>
+
+          <aside class="order-summary-card" aria-label="Your order">
+            <div class="checkout-order-head">
+              <h2 class="summary-title" id="chkSummaryHeading">Your little friend</h2>
+              <span class="summary-title" id="chkSummaryQty">1</span>
+            </div>
+
+            <div class="checkout-mini-item">
+              <img
+                src="./assets/images/product-bag-thumb.png"
+                alt="Baked Flurry Doggy"
+                class="checkout-mini-photo"
+              />
+              <div class="checkout-mini-info">
+                <p class="checkout-mini-name">Baked Flurry Doggy</p>
+                <p class="checkout-mini-meta" id="chkMiniMeta">Cafe Brown · Qty 1</p>
+                <p class="checkout-mini-price" id="chkMiniPrice">$30.00</p>
+              </div>
+            </div>
+
+            <div class="warm-divider"></div>
+
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span id="chkSubtotal">$30.00</span>
+            </div>
+            <div class="summary-line">
+              <span id="chkShippingLabel">Standard delivery</span>
+              <span id="chkShipping">$6.00</span>
+            </div>
+            <div class="summary-line">
+              <span>Gift wrapping</span>
+              <span>On us</span>
+            </div>
+            <div class="summary-line is-discount" id="chkDiscountRow" hidden>
+              <span>Treat code</span>
+              <span id="chkDiscountAmount">−$0.00</span>
+            </div>
+
+            <div class="warm-divider"></div>
+
+            <div class="summary-total-row">
+              <span class="summary-total-label">Total</span>
+              <span class="summary-total-value" id="chkTotal">$36.00</span>
+            </div>
+            <p class="summary-tax-note">USD · Taxes included</p>
+
+            <div class="warm-divider"></div>
+
+            <p class="promo-label">A little treat code?</p>
+            <form class="promo-form" id="chkPromoForm">
+              <label for="chkPromoInput" class="sr-only">Promo code</label>
+              <input type="text" id="chkPromoInput" class="store-input promo-input" placeholder="Enter code" />
+              <button type="submit" class="promo-apply-btn">Apply</button>
+            </form>
+
+            <div class="gift-promise-box">
+              <p class="gift-promise-title">Wrapped with a little love</p>
+              <p class="gift-promise-copy">Every friend arrives gift wrapped, with a handwritten thank-you.</p>
+            </div>
+
+            <p class="need-hand-note">Need a hand? <a href="#sweet-mail" id="chkNeedHandLink">Say hello</a></p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 03 · Order Confirmed -->
+      <div id="confirmedStepPanel" class="purchase-details" hidden>
+        <nav class="purchase-progress" aria-label="Checkout progress">
+          <span class="progress-step">✓ &nbsp;Shopping bag</span>
+          <span class="progress-dash" aria-hidden="true">—</span>
+          <span class="progress-step">✓ &nbsp;Checkout</span>
+          <span class="progress-dash" aria-hidden="true">—</span>
+          <span class="progress-step is-active">✓ &nbsp;A little happiness</span>
+        </nav>
+
+        <div class="thank-you-hero">
+          <div class="order-confirmed-badge">✓ &nbsp;Order confirmed</div>
+          <p class="thank-you-kicker">a happy little beginning</p>
+          <h1 class="thank-you-title">They’ve found their person.</h1>
+          <p class="thank-you-subtitle" id="confirmedGreeting">
+            Thank you, Olivia. Your little friend can’t wait to meet you.
+          </p>
+          <p class="thank-you-email" id="confirmedEmailNote">
+            A confirmation is on its way to olivia.parker@example.com.
+          </p>
+
+          <div class="confirmed-doll-arch">
+            <img
+              src="./assets/images/product-bag-thumb.png"
+              alt="Baked Flurry Doggy"
+              class="confirmed-doll-img"
+            />
+          </div>
+
+          <p class="order-ref-line" id="confirmedOrderRef">
+            <strong>ORDER DD-1048</strong> &nbsp;·&nbsp; little friend · $36.00
+          </p>
+        </div>
+
+        <div class="what-next-box">
+          <div class="next-step-col">
+            <span class="next-num">01</span>
+            <h2 class="next-title">A little love, received</h2>
+            <p class="next-desc">Your order is confirmed.</p>
+          </div>
+          <div class="next-step-col">
+            <span class="next-num">02</span>
+            <h2 class="next-title">Wrapped with care</h2>
+            <p class="next-desc">We’ll get your friends ready.</p>
+          </div>
+          <div class="next-step-col">
+            <span class="next-num">03</span>
+            <h2 class="next-title">Off to their new home</h2>
+            <p class="next-desc">Tracking arrives by email.</p>
+          </div>
+        </div>
+
+        <div class="confirmed-details-card">
+          <div class="confirmed-parcel-col">
+            <h2 class="checkout-h2">Your little parcel</h2>
+            <div class="summary-line">
+              <span id="confItemLine">Baked Flurry Doggy × 1</span>
+              <span id="confItemPrice">$30.00</span>
+            </div>
+            <div class="summary-line">
+              <span id="confShipLabel">Standard delivery</span>
+              <span id="confShipPrice">$6.00</span>
+            </div>
+            <div class="summary-line">
+              <span>Gift wrapping</span>
+              <span>On us</span>
+            </div>
+            <div class="warm-divider"></div>
+            <div class="summary-total-row">
+              <span class="summary-total-label">Paid in full</span>
+              <span class="summary-total-value" id="confPaidTotal">$36.00</span>
+            </div>
+            <p class="summary-tax-note">USD · Taxes included · Visa ending in 4242</p>
+          </div>
+
+          <div class="confirmed-home-col">
+            <h2 class="checkout-h2">Their new home</h2>
+            <p class="confirmed-address" id="confAddressBlock">
+              Olivia Parker<br />
+              24 Rose Lane, Apartment 2<br />
+              Bristol BS1 4QA<br />
+              United Kingdom
+            </p>
+            <p class="confirmed-ship-bold" id="confShipEta">Standard delivery · 3–5 business days</p>
+            <p class="confirmed-track-note">
+              We’ll email you a tracking link as soon as your parcel leaves our tiny studio.
+            </p>
+          </div>
+        </div>
+
+        <div class="confirmed-actions">
+          <div class="confirmed-btns-row">
+            <button type="button" class="confirmed-btn-dark" id="viewOrderSummaryBtn">View your order</button>
+            <button type="button" class="confirmed-btn-blush" id="backToCafeBtn">Back to the dog cafe &nbsp;→</button>
+          </div>
+          <p class="confirmed-help">Questions about your order? Say hello — we’re here to help.</p>
+          <p class="confirmed-signoff">made slowly · loved forever</p>
+        </div>
+      </div>
+
+      <!-- Store Flow Footer -->
+      <footer class="site-footer store-footer">
+        <div class="footer-scallop-top" aria-hidden="true"></div>
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div class="footer-brand-col">
+              <p class="footer-brand">Doggy Cafe</p>
+              <p class="footer-tagline">Tiny friends for very big imaginations.</p>
+            </div>
+            <div class="footer-links-col">
+              <p class="footer-col-heading">The dog cafe</p>
+              <button type="button" class="footer-link-btn" data-back-cafe="shop">Shop all</button>
+              <button type="button" class="footer-link-btn" data-back-cafe="story">Our story</button>
+            </div>
+            <div class="footer-links-col">
+              <p class="footer-col-heading">Customer care</p>
+              <span class="footer-link">Delivery &amp; returns</span>
+              <button type="button" class="footer-link-btn" data-back-cafe="mail">Say hello</button>
+            </div>
+          </div>
+          <p class="footer-copyright">© 2026 DoGGy Cafe Studio · made with care</p>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
