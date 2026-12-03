@@ -149,6 +149,7 @@
   const chkTotal = document.getElementById('chkTotal');
   const chkPromoForm = document.getElementById('chkPromoForm');
   const chkPromoInput = document.getElementById('chkPromoInput');
+  const chkPromoFeedback = document.getElementById('chkPromoFeedback');
   const chkNeedHandLink = document.getElementById('chkNeedHandLink');
 
   // Confirmed elements
@@ -167,6 +168,51 @@
 
   const toastBanner = document.getElementById('toastBanner');
   let toastTimeout = null;
+
+  // Promo messages are shown in both the bag and the checkout panels.
+  function setPromoFeedback(message) {
+    bagPromoFeedback.textContent = message;
+    chkPromoFeedback.textContent = message;
+  }
+
+  // Easter egg: promo code SIXSEVEN sends "67" floating up across the whole page.
+  function launchSixSeven() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    let layer = document.getElementById('sixsevenLayer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'sixsevenLayer';
+      layer.className = 'sixseven-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+    }
+    if (layer.childElementCount > 150) return true; // a burst is already running
+    const colors = [
+      'var(--accent-berry)',
+      'var(--bg-hero-blue)',
+      'var(--bg-announcement)',
+      'var(--bg-gold)',
+      'var(--bg-cream)',
+    ];
+    const small = window.innerWidth < 600;
+    const count = small ? 36 : 60;
+    for (let i = 0; i < count; i += 1) {
+      const bit = document.createElement('span');
+      bit.className = 'sixseven-bit';
+      bit.textContent = '67';
+      bit.style.setProperty('--x', `${(Math.random() * 90).toFixed(1)}%`);
+      bit.style.setProperty('--size', `${((small ? 26 : 34) + Math.random() * (small ? 46 : 70)).toFixed(0)}px`);
+      bit.style.setProperty('--dur', `${(2.6 + Math.random() * 2.2).toFixed(2)}s`);
+      bit.style.setProperty('--delay', `${(Math.random() * 1.6).toFixed(2)}s`);
+      bit.style.setProperty('--drift', `${((Math.random() - 0.5) * 180).toFixed(0)}px`);
+      bit.style.setProperty('--rot-start', `${((Math.random() - 0.5) * 50).toFixed(0)}deg`);
+      bit.style.setProperty('--rot-end', `${((Math.random() - 0.5) * 120).toFixed(0)}deg`);
+      bit.style.setProperty('--c', colors[i % colors.length]);
+      bit.addEventListener('animationend', () => bit.remove());
+      layer.appendChild(bit);
+    }
+    return true;
+  }
 
   function formatMoney(amount) {
     return `$${amount.toFixed(2)}`;
@@ -302,7 +348,9 @@
   function calculateTotals() {
     const subtotal = state.bagQty * UNIT_PRICE;
     const discount = subtotal * state.discountRate;
-    const shipping = state.bagQty > 0 ? SHIPPING_RATES[state.shippingMethod].price : 0;
+    // A 100% code makes the whole order free, delivery included.
+    const freeOrder = state.discountRate >= 1;
+    const shipping = state.bagQty > 0 && !freeOrder ? SHIPPING_RATES[state.shippingMethod].price : 0;
     const total = Math.max(0, subtotal - discount + shipping);
     return { subtotal, discount, shipping, total };
   }
@@ -313,7 +361,7 @@
     if (state.bagQty === 0 && state.discountRate > 0) {
       state.discountRate = 0;
       state.discountCode = '';
-      bagPromoFeedback.textContent = '';
+      setPromoFeedback('');
       bagPromoInput.value = '';
       chkPromoInput.value = '';
     }
@@ -365,21 +413,33 @@
   function applyPromoCode(rawCode) {
     const code = rawCode.trim().toUpperCase();
     if (!code) {
-      bagPromoFeedback.textContent = 'Enter SWEET10 or CAFE10 for 10% off.';
+      setPromoFeedback('Enter SWEET10 or CAFE10 for 10% off.');
+      return;
+    }
+    if (code === 'SIXSEVEN') {
+      // Not a discount: it only triggers the animation, so it works with an empty bag too.
+      const played = launchSixSeven();
+      setPromoFeedback(
+        played ? 'SIXSEVEN! 6… 7! (No discount, just vibes.)' : 'SIXSEVEN! (Animation is off because reduced motion is on.)'
+      );
+      bagPromoInput.value = '';
+      chkPromoInput.value = '';
       return;
     }
     if (state.bagQty === 0) {
-      bagPromoFeedback.textContent = 'Add a little friend to your bag first.';
+      setPromoFeedback('Add a little friend to your bag first.');
       return;
     }
     if (hasOwn(VALID_PROMO_CODES, code)) {
       state.discountRate = VALID_PROMO_CODES[code];
       state.discountCode = code;
-      bagPromoFeedback.textContent = promoMessage(code);
+      bagPromoInput.value = code;
+      chkPromoInput.value = code;
+      setPromoFeedback(promoMessage(code));
       updateCartUI();
       showToast(`Treat code ${code} applied!`);
     } else {
-      bagPromoFeedback.textContent = 'Try SWEET10 for 10% off your little friend.';
+      setPromoFeedback('Try SWEET10 for 10% off your little friend.');
     }
   }
 
@@ -619,7 +679,7 @@
     state.bagQty = 0;
     state.discountRate = 0;
     state.discountCode = '';
-    bagPromoFeedback.textContent = '';
+    setPromoFeedback('');
     bagPromoInput.value = '';
     chkPromoInput.value = '';
     switchView('confirmed');
@@ -665,7 +725,7 @@
   if (state.discountCode) {
     bagPromoInput.value = state.discountCode;
     chkPromoInput.value = state.discountCode;
-    bagPromoFeedback.textContent = promoMessage(state.discountCode);
+    setPromoFeedback(promoMessage(state.discountCode));
   }
 
   // Keep several open tabs in sync with the same cart.
