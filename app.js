@@ -20,7 +20,9 @@
 
   const STORAGE_KEY = 'dogcafe:cart:v1';
   const MAX_QTY = 99;
-  const VALID_PROMO_CODES = { SWEET10: 0.1, CAFE10: 0.1 };
+  const VALID_PROMO_CODES = { SWEET10: 0.1, CAFE10: 0.1, ZALUPA: 1 };
+  const promoMessage = (code) =>
+    `${code} applied — ${Math.round(VALID_PROMO_CODES[code] * 100)}% sweet treat discount!`;
 
   const state = {
     galleryIndex: 7, // Start at 8/8 (front view) matching the Figma artboard
@@ -373,7 +375,7 @@
     if (hasOwn(VALID_PROMO_CODES, code)) {
       state.discountRate = VALID_PROMO_CODES[code];
       state.discountCode = code;
-      bagPromoFeedback.textContent = `${code} applied — 10% sweet treat discount!`;
+      bagPromoFeedback.textContent = promoMessage(code);
       updateCartUI();
       showToast(`Treat code ${code} applied!`);
     } else {
@@ -663,7 +665,7 @@
   if (state.discountCode) {
     bagPromoInput.value = state.discountCode;
     chkPromoInput.value = state.discountCode;
-    bagPromoFeedback.textContent = `${state.discountCode} applied — 10% sweet treat discount!`;
+    bagPromoFeedback.textContent = promoMessage(state.discountCode);
   }
 
   // Keep several open tabs in sync with the same cart.
