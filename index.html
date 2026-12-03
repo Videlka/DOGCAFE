@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Doggy Cafe — Handmade Doll Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -426,7 +426,7 @@
             <p class="promo-label">Have a little treat code?</p>
             <form class="promo-form" id="bagPromoForm">
               <label for="bagPromoInput" class="sr-only">Promo code</label>
-              <input type="text" id="bagPromoInput" class="store-input promo-input" placeholder="Enter code (try SWEET10)" />
+              <input type="text" id="bagPromoInput" class="store-input promo-input" placeholder="Treat code" autocapitalize="characters" autocomplete="off" spellcheck="false" />
               <button type="submit" class="promo-apply-btn">Apply</button>
             </form>
             <p class="promo-feedback" id="bagPromoFeedback"></p>
@@ -469,7 +469,7 @@
               </div>
               <div class="field-group">
                 <label for="chkEmail" class="field-label">Email address</label>
-                <input type="email" id="chkEmail" class="store-input" value="olivia.parker@example.com" required />
+                <input type="email" id="chkEmail" class="store-input" placeholder="you@example.com" autocomplete="email" inputmode="email" required />
               </div>
               <label class="checkbox-row">
                 <input type="checkbox" id="chkMarketing" />
@@ -484,18 +484,19 @@
               <div class="field-row-2">
                 <div class="field-group">
                   <label for="chkFirstName" class="field-label">First name</label>
-                  <input type="text" id="chkFirstName" class="store-input" value="Olivia" required />
+                  <input type="text" id="chkFirstName" class="store-input" autocomplete="given-name" required />
                 </div>
                 <div class="field-group">
                   <label for="chkLastName" class="field-label">Last name</label>
-                  <input type="text" id="chkLastName" class="store-input" value="Parker" required />
+                  <input type="text" id="chkLastName" class="store-input" autocomplete="family-name" required />
                 </div>
               </div>
 
               <div class="field-group">
                 <label for="chkCountry" class="field-label">Country / region</label>
-                <select id="chkCountry" class="store-input">
-                  <option value="United Kingdom" selected>United Kingdom</option>
+                <select id="chkCountry" class="store-input" autocomplete="country-name" required>
+                  <option value="" disabled selected>Select your country…</option>
+                  <option value="United Kingdom">United Kingdom</option>
                   <option value="United States">United States</option>
                   <option value="Canada">Canada</option>
                   <option value="Japan">Japan</option>
@@ -504,28 +505,28 @@
 
               <div class="field-group">
                 <label for="chkStreet" class="field-label">Street address</label>
-                <input type="text" id="chkStreet" class="store-input" value="24 Rose Lane" required />
+                <input type="text" id="chkStreet" class="store-input" placeholder="House number and street" autocomplete="address-line1" required />
               </div>
 
               <div class="field-group">
                 <label for="chkApt" class="field-label">Apartment, suite, etc. (optional)</label>
-                <input type="text" id="chkApt" class="store-input" value="Apartment 2" />
+                <input type="text" id="chkApt" class="store-input" autocomplete="address-line2" />
               </div>
 
               <div class="field-row-2">
                 <div class="field-group">
                   <label for="chkCity" class="field-label">City</label>
-                  <input type="text" id="chkCity" class="store-input" value="Bristol" required />
+                  <input type="text" id="chkCity" class="store-input" autocomplete="address-level2" required />
                 </div>
                 <div class="field-group">
                   <label for="chkPostcode" class="field-label">Postcode</label>
-                  <input type="text" id="chkPostcode" class="store-input" value="BS1 4QA" required />
+                  <input type="text" id="chkPostcode" class="store-input" autocomplete="postal-code" required />
                 </div>
               </div>
 
               <div class="field-group">
                 <label for="chkPhone" class="field-label">Phone number</label>
-                <input type="tel" id="chkPhone" class="store-input" value="+44 7700 900123" />
+                <input type="tel" id="chkPhone" class="store-input" placeholder="Optional" autocomplete="tel" inputmode="tel" />
               </div>
               <p class="field-hint">Only for delivery updates. No unexpected calls.</p>
             </div>
@@ -568,21 +569,21 @@
                 </div>
                 <div class="field-group">
                   <label for="chkCardNumber" class="field-label">Card number</label>
-                  <input type="text" id="chkCardNumber" class="store-input" value="••••  ••••  ••••  4242" />
+                  <input type="text" id="chkCardNumber" class="store-input" placeholder="1234 5678 9012 3456" autocomplete="cc-number" inputmode="numeric" pattern="[0-9 ]{13,23}" title="Enter your card number (digits and spaces)" required />
                 </div>
                 <div class="field-row-2">
                   <div class="field-group">
                     <label for="chkExpiry" class="field-label">Expiry date</label>
-                    <input type="text" id="chkExpiry" class="store-input" value="08 / 29" />
+                    <input type="text" id="chkExpiry" class="store-input" placeholder="MM / YY" autocomplete="cc-exp" inputmode="numeric" pattern="[0-9]{2} ?/ ?[0-9]{2}" title="Use the format MM / YY" required />
                   </div>
                   <div class="field-group">
                     <label for="chkCvc" class="field-label">Security code</label>
-                    <input type="text" id="chkCvc" class="store-input" value="•••" />
+                    <input type="text" id="chkCvc" class="store-input" placeholder="123" autocomplete="cc-csc" inputmode="numeric" pattern="[0-9]{3,4}" title="3 or 4 digits" required />
                   </div>
                 </div>
                 <div class="field-group">
                   <label for="chkCardName" class="field-label">Name on card</label>
-                  <input type="text" id="chkCardName" class="store-input" value="Olivia Parker" />
+                  <input type="text" id="chkCardName" class="store-input" autocomplete="cc-name" required />
                 </div>
               </div>
 

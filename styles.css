@@ -2729,3 +2729,125 @@ body.is-store-flow .primary-nav {
     min-width: 0;
   }
 }
+
+
+/* =========================================================
+   Mobile polish (added)
+   ========================================================= */
+
+/* 16px inputs stop iOS Safari from zooming the page on focus. */
+@media (max-width: 768px) {
+  .store-input,
+  .newsletter-form input,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Respect the system "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   Phone ergonomics (added): bigger touch targets without
+   changing the visual layout, safe areas, readable small text.
+   --------------------------------------------------------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 768px) {
+  /* Invisible hit-area extenders: tappable zone grows, layout stays put. */
+  .bag-pill-btn,
+  .mobile-menu-btn,
+  .brand-logo,
+  .back-link-btn,
+  .gift-note-toggle,
+  .remove-item-btn,
+  .progress-step-btn,
+  .footer-link,
+  .footer-link-btn,
+  .need-hand-note a,
+  .gallery-dot,
+  .qty-btn {
+    position: relative;
+  }
+
+  .bag-pill-btn::after,
+  .mobile-menu-btn::after,
+  .brand-logo::after,
+  .back-link-btn::after,
+  .gift-note-toggle::after,
+  .remove-item-btn::after,
+  .progress-step-btn::after,
+  .footer-link::after,
+  .footer-link-btn::after,
+  .need-hand-note a::after,
+  .qty-btn::after {
+    content: '';
+    position: absolute;
+    inset: -8px -6px;
+  }
+
+  .back-link-btn::after,
+  .gift-note-toggle::after,
+  .progress-step-btn::after,
+  .need-hand-note a::after {
+    inset: -14px -8px;
+  }
+
+  .gallery-dot::after {
+    content: '';
+    position: absolute;
+    inset: -14px -6px;
+  }
+
+  /* Gallery arrows: real 44px buttons. */
+  .gallery-arrow-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Quantity buttons: 40px. */
+  .qty-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  /* Tiny legal / announcement text stays legible. */
+  .footer-copyright {
+    font-size: 11px;
+  }
+
+  .need-hand-note {
+    color: var(--ink-muted);
+  }
+}
+
+/* Notched phones in landscape: keep content out of the cut-outs. */
+@supports (padding: max(0px)) {
+  .header-inner,
+  .announcement-bar {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+}
+
+/* Short landscape phones: don't let the open menu run off-screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .mobile-nav-drawer {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+}
